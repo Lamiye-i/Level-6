@@ -1,0 +1,53 @@
+#include <iostream>
+using namespace std;
+
+int sum(int a[][3], int n, int m) {
+    int s = 0;
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < m; j++)
+            s += a[i][j];
+    return s;
+}
+
+int product(int a[][3], int n, int m) {
+    int p = 1;
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < m; j++)
+            p *= a[i][j];
+    return p;
+}
+
+int max(int a[][3], int n, int m) {
+    int mx = a[0][0];
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < m; j++)
+            if (a[i][j] > mx)
+                mx = a[i][j];
+    return mx;
+}
+
+int min(int a[][3], int n, int m) {
+    int mn = a[0][0];
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < m; j++)
+            if (a[i][j] < mn)
+                mn = a[i][j];
+    return mn;
+}
+
+int main() {
+    int arr[2][3] = {
+        {3, -1, 8},
+        {1, 5, 2}
+    };
+
+    int n = 2;  
+    int m = 3; 
+
+    cout << "Cem: " << sum(arr, n, m) << endl;
+    cout << "Hasil: " << product(arr, n, m) << endl;
+    cout << "Max: " << max(arr, n, m) << endl;
+    cout << "Min: " << min(arr, n, m) << endl;
+
+    return 0;
+}
